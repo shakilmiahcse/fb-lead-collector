@@ -128,6 +128,11 @@ class FacebookLeadController extends Controller
         $secondAppUrl = env('SECOND_APP_API_URL');
         $token = env('SECOND_APP_PASSPORT_TOKEN'); // store in .env
 
+        if (!$secondAppUrl || !$token) {
+            Log::info('✋ Second app forwarding disabled because SECOND_APP_API_URL or SECOND_APP_PASSPORT_TOKEN is not configured.');
+            return;
+        }
+
         $data = [
             'fb_lead_id'    => $lead->fb_lead_id,
             'page_id'       => $lead->page_id,
@@ -150,7 +155,7 @@ class FacebookLeadController extends Controller
             ]);
 
             $response = $client->post($secondAppUrl, [
-                'json' => $data, // ✅ Corrected: sending formatted data
+                'json' => $data,
                 'headers' => [
                     'Accept' => 'application/json',
                     'Content-Type' => 'application/json',

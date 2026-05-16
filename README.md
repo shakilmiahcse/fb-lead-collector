@@ -21,6 +21,14 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Project Setup for Facebook Lead Webhook
+
+1. Copy `.env.example` to `.env`.
+2. Set `APP_URL` to your app base URL.
+3. Configure `FACEBOOK_VERIFY_TOKEN` and `FACEBOOK_PAGE_ACCESS_TOKEN`.
+4. Use `/facebook/webhook` as your webhook URL in Facebook app settings.
+5. Run migrations: `php artisan migrate`.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
